@@ -11,6 +11,7 @@ services:
     cpus: 0.5                              # size according to app need
     pids_limit: 100                        # raise only if the app needs more processes
     networks: [web]
+    environment: []                        # one reference per secret, remove [] and put -secret one by one
 networks:
   web:
     external: true                         # created once: sudo docker network create web
