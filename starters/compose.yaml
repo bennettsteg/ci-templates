@@ -1,0 +1,16 @@
+# Template used to deploy to repositories to VM
+services:
+  myapp:                                   # changes by app name (service name)
+    image: ghcr.io/<repo_owner>/<repo>:latest # changes by project
+    restart: unless-stopped
+    read_only: true                        # relax only if the app must write files
+    tmpfs: [/tmp]                          # changes if the app writes elsewhere (e.g. /var/run)
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m                        # size according to app need
+    cpus: 0.5                              # size according to app need
+    pids_limit: 100                        # raise only if the app needs more processes
+    networks: [web]
+networks:
+  web:
+    external: true                         # created once: sudo docker network create web

@@ -1,0 +1,15 @@
+# per repo template to call the pipeline on test-command change all else stays as is
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  packages: write
+jobs:
+  call:
+    uses: bennettsteg/ci-templates/.github/workflows/docker-ci.yml@main
+    with:
+      test-command: "<test commands>" # changes per app
+      push: ${{ github.ref == 'refs/heads/main' }}
